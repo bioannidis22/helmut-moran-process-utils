@@ -31,3 +31,10 @@ The library assumes that the total fitness of the population is positive. If all
 - `createGraph(size, adjacency, [fitnesses])` — returns a state object with `size`, `adjacency`, and `fitnesses`.
 - `step(state, [options])` — performs one Moran step. Options: `mutationRate` (default 0), `rng` (default `Math.random`), `types` (default all zeros). Returns `{ types, fitnesses }`.
 - `run(state, steps, [options])` — runs `steps` Moran steps. Options as for `step`. Returns `{ types, fitnesses }`.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
